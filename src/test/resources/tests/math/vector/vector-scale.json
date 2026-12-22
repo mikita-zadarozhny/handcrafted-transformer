@@ -1,0 +1,14 @@
+[
+  {
+    "name": "3-dimensional integer vector scaling",
+    "initial": [1, 2, 3],
+    "scalar": 3,
+    "expected": [3, 6, 9]
+  },
+  {
+    "name": "3-dimensional float vector scaling",
+    "initial": [0.5, 0.25, 0.1],
+    "scalar": 0.5,
+    "expected": [0.25, 0.125, 0.05]
+  }
+]

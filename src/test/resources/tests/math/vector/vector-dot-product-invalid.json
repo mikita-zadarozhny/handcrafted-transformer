@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Dot product for vectors of incompatible lengths",
+    "first": [1, 2, 3],
+    "second": [1, 2, 3, 4],
+    "expectedException": "java.lang.IllegalArgumentException",
+    "expectedExceptionMessage": "Cannot dot product for two vectors with different dimensionality."
+  }
+]
