@@ -4,6 +4,6 @@
     "first": [[1], [2], [3]],
     "second": [[4, 5, 6], [7, 8, 9]],
     "expectedException": "java.lang.IllegalArgumentException",
-    "expectedExceptionMessage": "Matrix with [3 x 1] size cannot by multiplied by a matrix with [2 x 3] size."
+    "expectedExceptionMessage": "Matrix with [3 x 1] size cannot be multiplied by a matrix with [2 x 3] size."
   }
 ]

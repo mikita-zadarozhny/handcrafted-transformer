@@ -1,4 +1,4 @@
-package org.mikita.transformer.math.domain;
+package org.mikita.transformer.math.matrix;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -47,7 +47,7 @@ class MatrixMultiplicationTest {
 
             ObjectMapper mapper = new ObjectMapper();
             try (InputStream is = MatrixMultiplicationTest.class
-                    .getResourceAsStream("/matrix-multiplication-valid.json")) {
+                    .getResourceAsStream("/tests/math/matrix/matrix-multiplication-valid.json")) {
                 List<ValidMatrixMultiplicationTestCase> cases = mapper.readValue(is, new TypeReference<>() {});
                 return cases.stream();
             }
@@ -76,7 +76,7 @@ class MatrixMultiplicationTest {
 
         @ParameterizedTest(name = "{index}: {0}")
         @MethodSource("provideInvalidMatrixMultiplicationTestCases")
-        void shouldThrowOnInvalidInput(InvalidMatrixMultiplicationTestCase testCase) {
+        void shouldThrow_whenMatricesAreIncompatible(InvalidMatrixMultiplicationTestCase testCase) {
 
             // given
             Matrix firstMatrix = Matrix.of2dArray(testCase.first());
@@ -94,7 +94,7 @@ class MatrixMultiplicationTest {
 
             ObjectMapper mapper = new ObjectMapper();
             try (InputStream is = MatrixMultiplicationTest.class
-                    .getResourceAsStream("/matrix-multiplication-invalid.json")) {
+                    .getResourceAsStream("/tests/math/matrix/matrix-multiplication-invalid.json")) {
                 List<InvalidMatrixMultiplicationTestCase> cases = mapper.readValue(is, new TypeReference<>() {});
                 return cases.stream();
             }
