@@ -7,7 +7,6 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -19,8 +18,8 @@ public class VectorAdditionTest {
     @Nested
     class ValidCases {
 
-        record ValidVectorAdditionTestCase(String name, BigDecimal[] first,
-                                             BigDecimal[] second, BigDecimal[] expected) {
+        record ValidVectorAdditionTestCase(String name, double[] first,
+                                           double[] second, double[] expected) {
             @Override
             public String toString() {
                 return name;
@@ -59,7 +58,7 @@ public class VectorAdditionTest {
     @Nested
     class InvalidCases {
 
-        record InvalidVectorAdditionTestCase(String name, BigDecimal[] first, BigDecimal[] second,
+        record InvalidVectorAdditionTestCase(String name, double[] first, double[] second,
                                                String expectedException, String expectedExceptionMessage) {
             @Override
             public String toString() {

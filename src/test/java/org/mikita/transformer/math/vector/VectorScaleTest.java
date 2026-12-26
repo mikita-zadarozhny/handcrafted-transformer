@@ -6,7 +6,6 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -14,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class VectorScaleTest {
 
-    record ValidVectorScaleTestCase(String name, BigDecimal[] initial, BigDecimal scalar, BigDecimal[] expected) {
+    record ValidVectorScaleTestCase(String name, double[] initial, double scalar, double[] expected) {
         @Override
         public String toString() {
             return name;
