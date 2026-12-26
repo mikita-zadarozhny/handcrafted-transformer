@@ -1,64 +1,49 @@
 package org.mikita.transformer.math.vector;
 
-import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Objects;
 
 public class Vector {
 
     private final int dimensions;
-    private final BigDecimal[] values;
+    private final double[] values;
 
-    private Vector(BigDecimal[] values) {
+    private Vector(double[] values) {
         this.dimensions = values.length;
         this.values = values.clone();
     }
 
-    public static Vector of(BigDecimal[] values) {
+    public static Vector of(double[] values) {
         return new Vector(values);
     }
 
     public static Vector zeros(int dimensions) {
-        return new Vector(createZeroArray(dimensions));
-    }
-
-    private static BigDecimal[] createZeroArray(int dimensions) {
-        if (dimensions <= 0) {
-            throw new IllegalArgumentException("Vector dimensions must be positive.");
-        }
-        BigDecimal[] zeros = new BigDecimal[dimensions];
-        Arrays.fill(zeros, BigDecimal.ZERO);
-        return zeros;
+        return new Vector(new double[dimensions]);
     }
 
     public int getDimensions() {
         return dimensions;
     }
 
-    public Vector scaled(BigDecimal scalar) {
-        if(scalar == null) {
-            throw new IllegalArgumentException("Cannot multiply vector by null.");
-        }
-
-        BigDecimal[] result = new BigDecimal[values.length];
+    public Vector scaled(double scalar) {
+        Vector result = Vector.zeros(values.length);
 
         for (int i = 0; i < dimensions; i++) {
-            result[i] = values[i].multiply(scalar);
+            result.values[i] = values[i] * scalar;
         }
 
-        return new Vector(result);
+        return result;
     }
 
-    public BigDecimal dotProduct(Vector vector) {
+    public double dotProduct(Vector vector) {
         if(dimensions != vector.dimensions) {
             throw new IllegalArgumentException("Cannot dot product for two vectors with different dimensionality.");
         }
 
-        BigDecimal result = BigDecimal.ZERO;
+        double result = 0d;
 
         for (int i = 0; i < dimensions; i++) {
-            BigDecimal multiplicationPart = values[i].multiply(vector.values[i]);
-            result = result.add(multiplicationPart);
+            result += values[i] * vector.values[i];
         }
 
         return result;
@@ -69,13 +54,13 @@ public class Vector {
             throw new IllegalArgumentException("Cannot sum two vectors with different dimensionality.");
         }
 
-        BigDecimal[] result = new BigDecimal[dimensions];
+        Vector result = Vector.zeros(dimensions);
 
         for (int i = 0; i < dimensions; i++) {
-            result[i] = values[i].add(vector.values[i]);
+            result.values[i] = values[i] + vector.values[i];
         }
 
-        return new Vector(result);
+        return result;
     }
 
     @Override

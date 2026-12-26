@@ -7,7 +7,6 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -19,7 +18,7 @@ class MatrixMultiplicationTest {
     @Nested
     class ValidCases {
 
-        record ValidMatrixMultiplicationTestCase(String name, BigDecimal[][] first, BigDecimal[][] second, BigDecimal[][] expected) {
+        record ValidMatrixMultiplicationTestCase(String name, double[][] first, double[][] second, double[][] expected) {
             @Override
             public String toString() {
                 return name;
@@ -31,9 +30,9 @@ class MatrixMultiplicationTest {
         void shouldMultiply_whenMatrixAreCompatible(ValidMatrixMultiplicationTestCase testCase) {
 
             // given
-            Matrix firstMatrix = Matrix.of2dArray(testCase.first());
-            Matrix secondMatrix = Matrix.of2dArray(testCase.second());
-            Matrix expectedMatrix = Matrix.of2dArray(testCase.expected());
+            Matrix firstMatrix = Matrix.of(testCase.first());
+            Matrix secondMatrix = Matrix.of(testCase.second());
+            Matrix expectedMatrix = Matrix.of(testCase.expected());
 
             // when
             Matrix actualMatrix = firstMatrix.multiply(secondMatrix);
@@ -57,7 +56,7 @@ class MatrixMultiplicationTest {
     @Nested
     class InvalidCases {
 
-        record InvalidMatrixMultiplicationTestCase(String name, BigDecimal[][] first, BigDecimal[][] second,
+        record InvalidMatrixMultiplicationTestCase(String name, double[][] first, double[][] second,
                                                    String expectedException, String expectedExceptionMessage) {
             @Override
             public String toString() {
@@ -79,8 +78,8 @@ class MatrixMultiplicationTest {
         void shouldThrow_whenMatricesAreIncompatible(InvalidMatrixMultiplicationTestCase testCase) {
 
             // given
-            Matrix firstMatrix = Matrix.of2dArray(testCase.first());
-            Matrix secondMatrix = Matrix.of2dArray(testCase.second());
+            Matrix firstMatrix = Matrix.of(testCase.first());
+            Matrix secondMatrix = Matrix.of(testCase.second());
 
             // when
             Exception actualException = assertThrows(testCase.exceptionClass(), () -> firstMatrix.multiply(secondMatrix));

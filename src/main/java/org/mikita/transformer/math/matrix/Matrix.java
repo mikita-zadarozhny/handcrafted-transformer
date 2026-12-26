@@ -1,6 +1,5 @@
 package org.mikita.transformer.math.matrix;
 
-import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -8,37 +7,22 @@ public class Matrix {
 
     private final int rows;
     private final int columns;
-    private final BigDecimal[][] values;
+    private final double[][] values;
 
-    private Matrix(BigDecimal[][] values) {
+    private Matrix(double[][] values) {
         this.rows = values.length;
         this.columns = values[0].length;
         this.values = values;
     }
 
-    public static Matrix ofSize(int rows, int columns) {
-        if (rows <= 0 || columns <= 0) {
-            throw new IllegalArgumentException("Matrix dimensions must be positive.");
-        }
-
-        BigDecimal[][] zeroedMatrix = new BigDecimal[rows][columns];
-
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < columns; c++) {
-                zeroedMatrix[r][c] = BigDecimal.ZERO;
-            }
-        }
-        return new Matrix(zeroedMatrix);
-    }
-
-    public static Matrix of2dArray(BigDecimal[][] values) {
+    public static Matrix of(double[][] values) {
         Objects.requireNonNull(values, "Matrix cannot be null.");
         if (values.length == 0) {
             throw new IllegalArgumentException("Matrix cannot be empty.");
         }
 
         int columns = -1;
-        BigDecimal[][] copy = null;
+        double[][] copy = null;
 
         for (int r = 0; r < values.length; r++) {
             if (values[r] == null) {
@@ -49,7 +33,7 @@ public class Matrix {
             }
             if (columns == -1) {
                 columns = values[r].length;
-                copy = new BigDecimal[values.length][columns];
+                copy = new double[values.length][];
             } else if (values[r].length != columns) {
                 throw new IllegalArgumentException(
                         "Jagged matrix is not allowed: expected %d columns, but row %d has %d."
@@ -57,17 +41,19 @@ public class Matrix {
                 );
             }
 
-            for (int c = 0; c < columns; c++) {
-                copy[r][c] = Objects.requireNonNull(
-                        values[r][c],
-                        "Matrix element at [%d, %d] cannot be null.".formatted(r, c)
-                );
-            }
+            copy[r] = values[r].clone();
         }
 
         return new Matrix(copy);
     }
 
+    public static Matrix zeros(int rows, int columns) {
+        if (rows <= 0 || columns <= 0) {
+            throw new IllegalArgumentException("Matrix dimensions must be positive.");
+        }
+
+        return new Matrix(new double[rows][columns]);
+    }
 
     public int getRows() {
         return rows;
@@ -77,22 +63,20 @@ public class Matrix {
         return columns;
     }
 
-    public BigDecimal get(int row, int column) {
+    public double get(int row, int column) {
         return values[row][column];
     }
 
-    public Matrix scale(BigDecimal scalar) {
-        Objects.requireNonNull(scalar, "Matrix cannot be scaled by null.");
-
-        BigDecimal[][] result = new BigDecimal[rows][columns];
+    public Matrix scale(double scalar) {
+        Matrix result = Matrix.zeros(rows, columns);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {
-                result[r][c] = values[r][c].multiply(scalar);
+                result.values[r][c] = values[r][c] * scalar;
             }
         }
 
-        return new Matrix(result);
+        return result;
     }
 
     public Matrix multiply(Matrix other) {
@@ -100,19 +84,20 @@ public class Matrix {
 
         int resultRows = rows;
         int resultColumns = other.columns;
-        BigDecimal[][] result = new BigDecimal[resultRows][resultColumns];
+
+        Matrix result = Matrix.zeros(resultRows, resultColumns);
 
         for(int r = 0; r < resultRows; r++) {
             for(int c = 0; c < resultColumns; c++) {
-                BigDecimal sum = BigDecimal.ZERO;
+                double sum = 0d;
                 for(int i = 0; i < columns; i++) {
-                    sum = sum.add(values[r][i].multiply(other.values[i][c]));
+                    sum += values[r][i] * other.values[i][c];
                 }
-                result[r][c] = sum;
+                result.values[r][c] = sum;
             }
         }
 
-        return new Matrix(result);
+        return result;
     }
 
     private void validateMultiplication(Matrix other) {
@@ -127,28 +112,29 @@ public class Matrix {
     public Matrix add(Matrix other) {
         validateSameDimensions(other, "add", "to");
 
-        BigDecimal[][] result = new BigDecimal[rows][columns];
+        Matrix result = Matrix.zeros(rows, columns);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {
-                result[r][c] = values[r][c].add(other.values[r][c]);
+                result.values[r][c] = values[r][c] + other.values[r][c];
             }
         }
 
-        return new Matrix(result);
+        return result;
     }
 
     public Matrix subtract(Matrix other) {
         validateSameDimensions(other, "subtract", "from");
 
-        BigDecimal[][] result = new BigDecimal[rows][columns];
+        Matrix result = Matrix.zeros(rows, columns);
+
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < columns; c++) {
-                result[r][c] = values[r][c].subtract(other.values[r][c]);
+                result.values[r][c] = values[r][c] - other.values[r][c];
             }
         }
 
-        return new Matrix(result);
+        return result;
     }
 
     private void validateSameDimensions(Matrix other, String action, String preposition) {
@@ -164,15 +150,15 @@ public class Matrix {
 
 
     public Matrix transpose() {
-        BigDecimal[][] result = new BigDecimal[columns][rows];
+        Matrix result = Matrix.zeros(columns, rows);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {
-                result[c][r] = values[r][c];
+                result.values[c][r] = values[r][c];
             }
         }
 
-        return new Matrix(result);
+        return result;
     }
 
     @Override

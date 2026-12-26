@@ -6,7 +6,6 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -14,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MatrixTranspositionTest {
 
-    record MatrixTranspositionTestCase(String name, BigDecimal[][] initial, BigDecimal[][] expected) {
+    record MatrixTranspositionTestCase(String name, double[][] initial, double[][] expected) {
         @Override
         public String toString() {
             return name;
@@ -26,8 +25,8 @@ class MatrixTranspositionTest {
     void shouldTranspose(MatrixTranspositionTestCase testCase) {
 
         // given
-        Matrix initialMatrix = Matrix.of2dArray(testCase.initial());
-        Matrix expectedMatrix = Matrix.of2dArray(testCase.expected());
+        Matrix initialMatrix = Matrix.of(testCase.initial());
+        Matrix expectedMatrix = Matrix.of(testCase.expected());
 
         // when
         Matrix actualMatrix = initialMatrix.transpose();
