@@ -25,8 +25,8 @@ class MatrixTranspositionTest {
     void shouldTranspose(MatrixTranspositionTestCase testCase) {
 
         // given
-        Matrix initialMatrix = Matrix.of2dArray(testCase.initial());
-        Matrix expectedMatrix = Matrix.of2dArray(testCase.expected());
+        Matrix initialMatrix = Matrix.of(testCase.initial());
+        Matrix expectedMatrix = Matrix.of(testCase.expected());
 
         // when
         Matrix actualMatrix = initialMatrix.transpose();

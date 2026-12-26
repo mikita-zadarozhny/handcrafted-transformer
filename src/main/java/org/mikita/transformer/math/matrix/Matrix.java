@@ -15,15 +15,7 @@ public class Matrix {
         this.values = values;
     }
 
-    public static Matrix ofSize(int rows, int columns) {
-        if (rows <= 0 || columns <= 0) {
-            throw new IllegalArgumentException("Matrix dimensions must be positive.");
-        }
-
-        return new Matrix(new double[rows][columns]);
-    }
-
-    public static Matrix of2dArray(double[][] values) {
+    public static Matrix of(double[][] values) {
         Objects.requireNonNull(values, "Matrix cannot be null.");
         if (values.length == 0) {
             throw new IllegalArgumentException("Matrix cannot be empty.");
@@ -41,7 +33,7 @@ public class Matrix {
             }
             if (columns == -1) {
                 columns = values[r].length;
-                copy = new double[values.length][columns];
+                copy = new double[values.length][];
             } else if (values[r].length != columns) {
                 throw new IllegalArgumentException(
                         "Jagged matrix is not allowed: expected %d columns, but row %d has %d."
@@ -55,6 +47,13 @@ public class Matrix {
         return new Matrix(copy);
     }
 
+    public static Matrix zeros(int rows, int columns) {
+        if (rows <= 0 || columns <= 0) {
+            throw new IllegalArgumentException("Matrix dimensions must be positive.");
+        }
+
+        return new Matrix(new double[rows][columns]);
+    }
 
     public int getRows() {
         return rows;
@@ -69,7 +68,7 @@ public class Matrix {
     }
 
     public Matrix scale(double scalar) {
-        Matrix result = Matrix.ofSize(rows, columns);
+        Matrix result = Matrix.zeros(rows, columns);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {
@@ -86,7 +85,7 @@ public class Matrix {
         int resultRows = rows;
         int resultColumns = other.columns;
 
-        Matrix result = Matrix.ofSize(resultRows, resultColumns);
+        Matrix result = Matrix.zeros(resultRows, resultColumns);
 
         for(int r = 0; r < resultRows; r++) {
             for(int c = 0; c < resultColumns; c++) {
@@ -113,7 +112,7 @@ public class Matrix {
     public Matrix add(Matrix other) {
         validateSameDimensions(other, "add", "to");
 
-        Matrix result = Matrix.ofSize(rows, columns);
+        Matrix result = Matrix.zeros(rows, columns);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {
@@ -127,7 +126,7 @@ public class Matrix {
     public Matrix subtract(Matrix other) {
         validateSameDimensions(other, "subtract", "from");
 
-        Matrix result = Matrix.ofSize(rows, columns);
+        Matrix result = Matrix.zeros(rows, columns);
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < columns; c++) {
@@ -151,7 +150,7 @@ public class Matrix {
 
 
     public Matrix transpose() {
-        Matrix result = Matrix.ofSize(columns, rows);
+        Matrix result = Matrix.zeros(columns, rows);
 
         for(int r = 0; r < rows; r++) {
             for(int c = 0; c < columns; c++) {

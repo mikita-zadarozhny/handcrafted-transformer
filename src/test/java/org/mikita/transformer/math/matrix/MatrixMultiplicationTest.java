@@ -30,9 +30,9 @@ class MatrixMultiplicationTest {
         void shouldMultiply_whenMatrixAreCompatible(ValidMatrixMultiplicationTestCase testCase) {
 
             // given
-            Matrix firstMatrix = Matrix.of2dArray(testCase.first());
-            Matrix secondMatrix = Matrix.of2dArray(testCase.second());
-            Matrix expectedMatrix = Matrix.of2dArray(testCase.expected());
+            Matrix firstMatrix = Matrix.of(testCase.first());
+            Matrix secondMatrix = Matrix.of(testCase.second());
+            Matrix expectedMatrix = Matrix.of(testCase.expected());
 
             // when
             Matrix actualMatrix = firstMatrix.multiply(secondMatrix);
@@ -78,8 +78,8 @@ class MatrixMultiplicationTest {
         void shouldThrow_whenMatricesAreIncompatible(InvalidMatrixMultiplicationTestCase testCase) {
 
             // given
-            Matrix firstMatrix = Matrix.of2dArray(testCase.first());
-            Matrix secondMatrix = Matrix.of2dArray(testCase.second());
+            Matrix firstMatrix = Matrix.of(testCase.first());
+            Matrix secondMatrix = Matrix.of(testCase.second());
 
             // when
             Exception actualException = assertThrows(testCase.exceptionClass(), () -> firstMatrix.multiply(secondMatrix));
