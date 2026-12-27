@@ -1,4 +1,4 @@
-package org.mikita.transformer.math.matrix;
+package org.mikita.math.matrix;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;

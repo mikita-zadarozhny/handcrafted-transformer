@@ -1,4 +1,4 @@
-package org.mikita.transformer.math.vector;
+package org.mikita.math.vector;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -23,6 +23,16 @@ public class Vector {
 
     public int getDimensions() {
         return dimensions;
+    }
+
+    public double get(int index) {
+        return values[index];
+    }
+
+    public Vector set(int index, double value) {
+        Vector result = Vector.of(values);
+        result.values[index] = value;
+        return result;
     }
 
     public Vector scaled(double scalar) {

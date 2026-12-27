@@ -1,4 +1,6 @@
-package org.mikita.transformer.math.matrix;
+package org.mikita.math.matrix;
+
+import org.mikita.math.vector.Vector;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -67,6 +69,12 @@ public class Matrix {
         return values[row][column];
     }
 
+    public Matrix set(int i, int j, double value) {
+        Matrix result = Matrix.of(values);
+        result.values[i][j] = value;
+        return result;
+    }
+
     public Matrix scale(double scalar) {
         Matrix result = Matrix.zeros(rows, columns);
 
@@ -106,6 +114,31 @@ public class Matrix {
         if(columns != other.rows) {
             throw new IllegalArgumentException(("Matrix with [%d x %d] size cannot be multiplied " +
                     "by a matrix with [%d x %d] size.").formatted(rows, columns, other.rows, other.columns));
+        }
+    }
+
+    public Vector multiply(Vector other) {
+        validateMultiplication(other);
+
+        double[] result = new double[rows];
+
+        for(int r = 0; r < rows; r++) {
+            double sum = 0d;
+            for(int c = 0; c < columns; c++) {
+                sum += values[r][c] * other.get(c);
+            }
+            result[r] = sum;
+        }
+
+        return Vector.of(result);
+    }
+
+    private void validateMultiplication(Vector other) {
+        Objects.requireNonNull(other, "Cannot multiply the matrix by null.");
+
+        if(columns != other.getDimensions()) {
+            throw new IllegalArgumentException(("Matrix with [%d x %d] size cannot be multiplied " +
+                    "by a vector with %d dimensions.").formatted(rows, columns, other.getDimensions()));
         }
     }
 
@@ -171,5 +204,4 @@ public class Matrix {
     public int hashCode() {
         return Objects.hash(rows, columns, Arrays.deepHashCode(values));
     }
-
 }
