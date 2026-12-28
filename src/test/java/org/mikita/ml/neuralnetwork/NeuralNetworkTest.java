@@ -3,7 +3,7 @@ package org.mikita.ml.neuralnetwork;
 import org.junit.jupiter.api.Test;
 import org.mikita.math.function.activation.impl.ReLu;
 import org.mikita.math.function.activation.impl.Sigmoid;
-import org.mikita.math.function.loss.BinaryCrossEntropy;
+import org.mikita.math.function.loss.impl.BinaryCrossEntropy;
 import org.mikita.math.vector.Vector;
 
 import java.util.Random;

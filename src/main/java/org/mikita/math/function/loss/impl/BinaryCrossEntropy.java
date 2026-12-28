@@ -1,5 +1,6 @@
-package org.mikita.math.function.loss;
+package org.mikita.math.function.loss.impl;
 
+import org.mikita.math.function.loss.LossFunction;
 import org.mikita.math.vector.Vector;
 
 public class BinaryCrossEntropy implements LossFunction {
