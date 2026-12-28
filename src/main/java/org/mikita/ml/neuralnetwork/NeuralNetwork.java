@@ -153,11 +153,8 @@ public class NeuralNetwork {
 
         Vector dL_dZ = Vector.zeros(layerConfigurations[outputLayerIndex].getNodes());
 
-        double eps = 1e-15;
         for (int i = 0; i < dL_dZ.getDimensions(); i++) {
-            double aNorm = Math.max(eps, Math.min(1.0 - eps, a[outputLayerIndex].get(i)));
-
-            double dL_dA = lossFunction.derivative(expected.get(i), aNorm);
+            double dL_dA = lossFunction.derivative(expected.get(i), a[outputLayerIndex].get(i));
             double dA_dZ = layerConfigurations[outputLayerIndex].getActivationFunction()
                     .derivative(z[outputLayerIndex].get(i));
 

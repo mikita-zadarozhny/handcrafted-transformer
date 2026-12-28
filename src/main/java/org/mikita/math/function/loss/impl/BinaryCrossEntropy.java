@@ -23,6 +23,12 @@ public class BinaryCrossEntropy implements LossFunction {
     }
 
     public double derivative(double expected, double actual) {
+        actual = normalize(actual);
         return -(expected / actual) + ((1.0 - expected) / (1.0 - actual));
+    }
+
+    private double normalize(double value) {
+        double eps = 1e-15;
+        return Math.max(eps, Math.min(1.0 - eps, value));
     }
 }
