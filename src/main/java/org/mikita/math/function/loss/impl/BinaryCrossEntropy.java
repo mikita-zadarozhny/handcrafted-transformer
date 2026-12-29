@@ -7,19 +7,17 @@ public class BinaryCrossEntropy implements LossFunction {
 
     public double compute(Vector expected, Vector actual) {
         double totalLoss = 0.0;
-        double eps = 1e-15;
         int outputSize = actual.getDimensions();
 
         for (int i = 0; i < outputSize; i++) {
-            double y = expected.get(i);
-            double a = Math.max(eps, Math.min(1.0 - eps, actual.get(i)));
-            totalLoss -= compute(y, a);
+            totalLoss += compute(expected.get(i), actual.get(i));
         }
         return totalLoss / outputSize;
     }
 
     public double compute(double expected, double actual) {
-        return expected * Math.log(actual) + (1.0 - expected) * Math.log(1.0 - actual);
+        actual = normalize(actual);
+        return -(expected * Math.log(actual) + (1.0 - expected) * Math.log(1.0 - actual));
     }
 
     public double derivative(double expected, double actual) {
