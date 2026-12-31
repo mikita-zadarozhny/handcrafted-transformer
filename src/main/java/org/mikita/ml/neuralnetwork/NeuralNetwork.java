@@ -104,7 +104,6 @@ public class NeuralNetwork {
 
             int currentLayerNodes = layerConfigurations[l].getNodes();
             z[l] = Vector.zeros(currentLayerNodes);
-            w[l] = Matrix.zeros(currentLayerNodes, previousLayerNodes);
             b[l] = Vector.zeros(currentLayerNodes);
             a[l] = Vector.zeros(currentLayerNodes);
 
@@ -113,11 +112,13 @@ public class NeuralNetwork {
 
             // initial weights
             double scale = Math.sqrt(2.0 / previousLayerNodes);
+            double[][] weightMatrix = new double[currentLayerNodes][previousLayerNodes];
             for(int i = 0; i < currentLayerNodes; i++) {
                 for (int j = 0; j < previousLayerNodes; j++) {
-                    w[l] = w[l].set(i, j, random.nextGaussian() * scale);
+                    weightMatrix[i][j] = random.nextGaussian() * scale;
                 }
             }
+            w[l] = Matrix.of(weightMatrix);
 
             previousLayerNodes = currentLayerNodes;
         }
@@ -153,6 +154,7 @@ public class NeuralNetwork {
         validateBackwardPropagation(expected);
         Vector dL_dZ = Vector.zeros(layerConfigurations[outputLayerIndex].getNodes());
 
+        Matrix.BulkUpdate dWBulkUpdate = dW[outputLayerIndex].bulkUpdate();
         for (int i = 0; i < dL_dZ.getDimensions(); i++) {
             double dL_dA = lossFunction.derivative(expected.get(i), a[outputLayerIndex].get(i));
             double dA_dZ = layerConfigurations[outputLayerIndex].getActivationFunction()
@@ -167,12 +169,15 @@ public class NeuralNetwork {
             dB[outputLayerIndex] = dB[outputLayerIndex].set(i, dL_dZ.get(i));
             for (int j = 0; j < layerConfigurations[outputLayerIndex - 1].getNodes(); j++) {
                 // dL_dW[L][i][j] = dL_dA[L][i] * dA[L][i]_dZ[L][i] * dZ[L][i]_dW[L][i][j]
-                dW[outputLayerIndex] = dW[outputLayerIndex].set(i, j, dL_dZ.get(i) * a[outputLayerIndex - 1].get(j));
+                dWBulkUpdate.set(i, j, dL_dZ.get(i) * a[outputLayerIndex - 1].get(j));
             }
         }
+        dW[outputLayerIndex] = dWBulkUpdate.apply();
 
         for (int l = outputLayerIndex - 1; l > 0; l--) {
             Vector dL_dZPrev = Vector.zeros(layerConfigurations[l].getNodes());
+
+            dWBulkUpdate = dW[l].bulkUpdate();
 
             for (int i = 0; i < layerConfigurations[l].getNodes(); i++) {
                 double dL_dA = 0.0d;
@@ -194,9 +199,10 @@ public class NeuralNetwork {
                 // where dZ[L-1][i]_dB[L-1][i] = 1
                 dB[l] = dB[l].set(i, dL_dZPrev.get(i));
                 for (int j = 0; j < layerConfigurations[l - 1].getNodes(); j++) {
-                    dW[l] = dW[l].set(i, j, dL_dZPrev.get(i) * a[l - 1].get(j));
+                    dWBulkUpdate.set(i, j, dL_dZPrev.get(i) * a[l - 1].get(j));
                 }
             }
+            dW[l] = dWBulkUpdate.apply();
 
             dL_dZ = dL_dZPrev;
         }
@@ -213,12 +219,14 @@ public class NeuralNetwork {
 
     public void updateParameters(double learningRate) {
         for (int l = 1; l < totalLayers; l++) {
+            Matrix.BulkUpdate wBulkUpdate = w[l].bulkUpdate();
             for (int i = 0; i < layerConfigurations[l].getNodes(); i++) {
                 b[l] = b[l].set(i, b[l].get(i) - dB[l].get(i) * learningRate);
                 for (int j = 0; j < layerConfigurations[l - 1].getNodes(); j++) {
-                    w[l] = w[l].set(i, j, w[l].get(i, j) - dW[l].get(i, j) * learningRate);
+                    wBulkUpdate.set(i, j, w[l].get(i, j) - dW[l].get(i, j) * learningRate);
                 }
             }
+            w[l] = wBulkUpdate.apply();
         }
     }
 }

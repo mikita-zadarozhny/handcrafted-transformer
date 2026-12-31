@@ -7,6 +7,32 @@ import java.util.Objects;
 
 public class Matrix {
 
+    public static class BulkUpdate {
+
+        private double[][] tmpValues;
+
+        private BulkUpdate(Matrix matrix) {
+            tmpValues = deepCopy(matrix.values);
+        }
+
+        public BulkUpdate set(int row, int column, double value) {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            tmpValues[row][column] = value;
+            return this;
+        }
+
+        public Matrix apply() {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            Matrix result = new Matrix(tmpValues);
+            tmpValues = null;
+            return result;
+        }
+    }
+
     private final int rows;
     private final int columns;
     private final double[][] values;
@@ -19,11 +45,19 @@ public class Matrix {
 
     public static Matrix of(double[][] values) {
         Objects.requireNonNull(values, "Matrix cannot be null.");
+
         if (values.length == 0) {
             throw new IllegalArgumentException("Matrix cannot be empty.");
         }
 
+        double[][] copy = deepCopy(values);
+
+        return new Matrix(copy);
+    }
+
+    private static double[][] deepCopy(double[][] values) {
         int columns = -1;
+
         double[][] copy = null;
 
         for (int r = 0; r < values.length; r++) {
@@ -46,7 +80,7 @@ public class Matrix {
             copy[r] = values[r].clone();
         }
 
-        return new Matrix(copy);
+        return copy;
     }
 
     public static Matrix zeros(int rows, int columns) {
@@ -181,7 +215,6 @@ public class Matrix {
         }
     }
 
-
     public Matrix transpose() {
         Matrix result = Matrix.zeros(columns, rows);
 
@@ -192,6 +225,10 @@ public class Matrix {
         }
 
         return result;
+    }
+
+    public BulkUpdate bulkUpdate() {
+        return new BulkUpdate(this);
     }
 
     @Override
