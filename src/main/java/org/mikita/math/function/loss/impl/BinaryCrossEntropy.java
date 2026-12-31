@@ -6,8 +6,12 @@ import org.mikita.math.vector.Vector;
 public class BinaryCrossEntropy implements LossFunction {
 
     public double compute(Vector expected, Vector actual) {
-        double totalLoss = 0.0;
         int outputSize = actual.getDimensions();
+        if (outputSize == 0 || expected.getDimensions() != outputSize) {
+            throw new IllegalArgumentException("Expected and actual vectors must have the same non-zero dimensions.");
+        }
+
+        double totalLoss = 0.0;
 
         for (int i = 0; i < outputSize; i++) {
             totalLoss += compute(expected.get(i), actual.get(i));
