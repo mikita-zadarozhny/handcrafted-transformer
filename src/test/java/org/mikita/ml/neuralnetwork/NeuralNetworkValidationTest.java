@@ -1,5 +1,6 @@
 package org.mikita.ml.neuralnetwork;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -26,7 +27,7 @@ class NeuralNetworkValidationTest {
 
     @ParameterizedTest
     @MethodSource("getDimensionComparisonTestCases")
-    void shouldThrow_whenValidationFailsForBackwardPropagation(
+    void shouldThrow_whenBackwardPropagationVectorDimensionsDiffer(
             int outputLayerDimensions, int backwardPropagationVectorDimensions
     ) {
         // given
@@ -46,5 +47,53 @@ class NeuralNetworkValidationTest {
         assertEquals("Expected vector has %d dimensions, but the output layer has %d nodes."
                         .formatted(backwardPropagationVectorDimensions, outputLayerDimensions),
                 exception.getMessage());
+    }
+
+    @Test
+    void shouldThrow_whenNoInputLayerIsSet() {
+        // given
+        NeuralNetwork.Builder builder = NeuralNetwork.builder()
+                .setLossFunction(new BinaryCrossEntropy())
+                .addHiddenLayer(20, new ReLu())
+                .setOutputLayer(5, new Sigmoid());
+
+        // when
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                builder::build);
+
+        // then
+        assertEquals("Input Layer Configuration is not set.", exception.getMessage());
+    }
+
+    @Test
+    void shouldThrow_whenNoOutputLayerIsSet() {
+        // given
+        NeuralNetwork.Builder builder = NeuralNetwork.builder()
+                .setLossFunction(new BinaryCrossEntropy())
+                .setInputLayer(10)
+                .addHiddenLayer(20, new ReLu());
+
+        // when
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                builder::build);
+
+        // then
+        assertEquals("Output Layer Configuration is not set.", exception.getMessage());
+    }
+
+    @Test
+    void shouldThrow_whenNoLossFunctionIsSet() {
+        // given
+        NeuralNetwork.Builder builder = NeuralNetwork.builder()
+                .setInputLayer(10)
+                .addHiddenLayer(20, new ReLu())
+                .setOutputLayer(5, new Sigmoid());
+
+        // when
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                builder::build);
+
+        // then
+        assertEquals("Loss Function is not set.", exception.getMessage());
     }
 }

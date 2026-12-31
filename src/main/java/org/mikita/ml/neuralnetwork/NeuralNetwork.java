@@ -12,6 +12,7 @@ import org.mikita.ml.neuralnetwork.configuration.impl.OutputNeuralNetworkLayerCo
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class NeuralNetwork {
 
@@ -25,6 +26,7 @@ public class NeuralNetwork {
 
         private Builder() {
             hiddenLayerConfigurations = new ArrayList<>();
+            seed = ThreadLocalRandom.current().nextInt();
         }
 
         public Builder setInputLayer(int nodes) {
@@ -56,6 +58,15 @@ public class NeuralNetwork {
         }
 
         public NeuralNetwork build() {
+            if(inputLayerConfiguration == null) {
+                throw new IllegalArgumentException("Input Layer Configuration is not set.");
+            }
+            if(outputLayerConfiguration == null) {
+                throw new IllegalArgumentException("Output Layer Configuration is not set.");
+            }
+            if(lossFunction == null) {
+                throw new IllegalArgumentException("Loss Function is not set.");
+            }
             ArrayList<NeuralNetworkLayerConfiguration> layers = new ArrayList<>(hiddenLayerConfigurations);
             layers.addFirst(inputLayerConfiguration);
             layers.addLast(outputLayerConfiguration);
