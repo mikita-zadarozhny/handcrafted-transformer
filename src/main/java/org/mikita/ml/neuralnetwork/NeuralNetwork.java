@@ -166,7 +166,7 @@ public class NeuralNetwork {
         dW[outputLayerIndex] = dWBulkUpdate.apply();
 
         for (int l = outputLayerIndex - 1; l > 0; l--) {
-            Vector dL_dZPrev = Vector.zeros(layerConfigurations[l].getNodes());
+            double[] dL_dZPrev = new double[layerConfigurations[l].getNodes()];
 
             dWBulkUpdate = dW[l].bulkUpdate();
             Vector.BulkUpdate dBBulkUpdate = dB[l].bulkUpdate();
@@ -184,20 +184,20 @@ public class NeuralNetwork {
                 }
 
                 double dA_dZ = layerConfigurations[l].getActivationFunction().derivative(z[l].get(i));
-                dL_dZPrev = dL_dZPrev.set(i, dL_dA * dA_dZ);
+                dL_dZPrev[i] = dL_dA * dA_dZ;
 
                 // dL_dB[L-1][i] = ∑[over all k](dL_dA[L][k] * dA[L][k]_dZ[L][k] * dZ[L][k]_dA[L-1][i]) *
                 // * dA[L-1][i]_dZ[L-1][i] * dZ[L-1][i]_dB[L-1][i]
                 // where dZ[L-1][i]_dB[L-1][i] = 1
-                dBBulkUpdate.set(i, dL_dZPrev.get(i));
+                dBBulkUpdate.set(i, dL_dZPrev[i]);
                 for (int j = 0; j < layerConfigurations[l - 1].getNodes(); j++) {
-                    dWBulkUpdate.set(i, j, dL_dZPrev.get(i) * a[l - 1].get(j));
+                    dWBulkUpdate.set(i, j, dL_dZPrev[i] * a[l - 1].get(j));
                 }
             }
             dB[l] = dBBulkUpdate.apply();
             dW[l] = dWBulkUpdate.apply();
 
-            dL_dZ = dL_dZPrev;
+            dL_dZ = Vector.of(dL_dZPrev);
         }
     }
 
