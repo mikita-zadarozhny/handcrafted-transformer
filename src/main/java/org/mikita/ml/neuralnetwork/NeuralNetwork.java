@@ -152,23 +152,14 @@ public class NeuralNetwork {
 
     public void backwardPropagation(Vector expected) {
         validateBackwardPropagation(expected);
-        Vector dL_dZ = Vector.zeros(layerConfigurations[outputLayerIndex].getNodes());
+
+        Vector dL_dZ = lossFunction.outputGradient(expected, z[outputLayerIndex], a[outputLayerIndex],
+                layerConfigurations[outputLayerIndex].getActivationFunction());
+        dB[outputLayerIndex] = dL_dZ;
 
         Matrix.BulkUpdate dWBulkUpdate = dW[outputLayerIndex].bulkUpdate();
         for (int i = 0; i < dL_dZ.getDimensions(); i++) {
-            double dL_dA = lossFunction.derivative(expected.get(i), a[outputLayerIndex].get(i));
-            double dA_dZ = layerConfigurations[outputLayerIndex].getActivationFunction()
-                    .derivative(z[outputLayerIndex].get(i));
-
-            dL_dZ = dL_dZ.set(i, dL_dA * dA_dZ);
-
-            // i - node of a current layer
-            // j - node of a previous layer
-            // dL_dB[L][i] = dL_dA[L][i] * dA[L][i]_dZ[L][i] * dZ[L][i]_dB[L][i]
-            // where dZ_dB[L][i] = 1
-            dB[outputLayerIndex] = dB[outputLayerIndex].set(i, dL_dZ.get(i));
             for (int j = 0; j < layerConfigurations[outputLayerIndex - 1].getNodes(); j++) {
-                // dL_dW[L][i][j] = dL_dA[L][i] * dA[L][i]_dZ[L][i] * dZ[L][i]_dW[L][i][j]
                 dWBulkUpdate.set(i, j, dL_dZ.get(i) * a[outputLayerIndex - 1].get(j));
             }
         }

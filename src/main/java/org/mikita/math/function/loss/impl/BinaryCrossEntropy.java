@@ -1,9 +1,25 @@
 package org.mikita.math.function.loss.impl;
 
+import org.mikita.math.function.activation.ActivationFunction;
+import org.mikita.math.function.activation.impl.Sigmoid;
 import org.mikita.math.function.loss.LossFunction;
 import org.mikita.math.vector.Vector;
 
 public class BinaryCrossEntropy implements LossFunction {
+
+    @Override
+    public Vector outputGradient(Vector expected, Vector z, Vector a, ActivationFunction activation) {
+        if (!(activation instanceof Sigmoid)) {
+            return LossFunction.super.outputGradient(expected, z, a, activation);
+        }
+
+        int size = a.getDimensions();
+        double[] gradient = new double[size];
+        for (int i = 0; i < size; i++) {
+            gradient[i] = (a.get(i) - expected.get(i)) / size;
+        }
+        return Vector.of(gradient);
+    }
 
     public double compute(Vector expected, Vector actual) {
         int outputSize = actual.getDimensions();

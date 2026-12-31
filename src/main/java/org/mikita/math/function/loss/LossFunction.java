@@ -1,8 +1,18 @@
 package org.mikita.math.function.loss;
 
+import org.mikita.math.function.activation.ActivationFunction;
 import org.mikita.math.vector.Vector;
 
 public interface LossFunction {
+
+    default Vector outputGradient(Vector expected, Vector z, Vector a, ActivationFunction activation) {
+        int size = a.getDimensions();
+        double[] gradient = new double[size];
+        for (int i = 0; i < size; i++) {
+            gradient[i] = derivative(expected.get(i), a.get(i)) * activation.derivative(z.get(i)) / size;
+        }
+        return Vector.of(gradient);
+    }
 
     double compute(Vector expected, Vector actual);
 
