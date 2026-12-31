@@ -150,7 +150,7 @@ public class NeuralNetwork {
     }
 
     public void backwardPropagation(Vector expected) {
-
+        validateBackwardPropagation(expected);
         Vector dL_dZ = Vector.zeros(layerConfigurations[outputLayerIndex].getNodes());
 
         for (int i = 0; i < dL_dZ.getDimensions(); i++) {
@@ -199,6 +199,15 @@ public class NeuralNetwork {
             }
 
             dL_dZ = dL_dZPrev;
+        }
+    }
+
+    private void validateBackwardPropagation(Vector expected) {
+        int outputNodes = layerConfigurations[outputLayerIndex].getNodes();
+
+        if(expected.getDimensions() != outputNodes) {
+            throw new IllegalArgumentException("Expected vector has %d dimensions, but the output layer has %d nodes."
+                    .formatted(expected.getDimensions(), outputNodes));
         }
     }
 
