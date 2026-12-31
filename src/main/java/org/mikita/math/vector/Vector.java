@@ -5,16 +5,42 @@ import java.util.Objects;
 
 public class Vector {
 
+    public static class BulkUpdate {
+
+        private double[] tmpValues;
+
+        private BulkUpdate(Vector vector) {
+            tmpValues = vector.values.clone();
+        }
+
+        public Vector.BulkUpdate set(int index, double value) {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            tmpValues[index] = value;
+            return this;
+        }
+
+        public Vector apply() {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            Vector result = new Vector(tmpValues);
+            tmpValues = null;
+            return result;
+        }
+    }
+
     private final int dimensions;
     private final double[] values;
 
     private Vector(double[] values) {
         this.dimensions = values.length;
-        this.values = values.clone();
+        this.values = values;
     }
 
     public static Vector of(double[] values) {
-        return new Vector(values);
+        return new Vector(values.clone());
     }
 
     public static Vector zeros(int dimensions) {
@@ -71,6 +97,10 @@ public class Vector {
         }
 
         return result;
+    }
+
+    public Vector.BulkUpdate bulkUpdate() {
+        return new Vector.BulkUpdate(this);
     }
 
     @Override
