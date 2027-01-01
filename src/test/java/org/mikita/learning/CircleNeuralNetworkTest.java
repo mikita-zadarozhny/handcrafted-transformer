@@ -48,7 +48,7 @@ class CircleNeuralNetworkTest {
         generateDataSet(TESTING_SAMPLES, testingInputs, testingTargets);
 
         // training
-        for (int epoch = 0; epoch <= EPOCHS; epoch++) {
+        for (int epoch = 0; epoch < EPOCHS; epoch++) {
 
             for (int i = 0; i < TRAINING_SAMPLES; i++) {
                 Vector prediction = neuralNetwork.forwardPropagation(trainingInputs[i]);
