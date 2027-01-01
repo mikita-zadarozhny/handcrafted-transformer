@@ -1,4 +1,4 @@
-package org.mikita.transformer.math.matrix;
+package org.mikita.math.matrix;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.params.ParameterizedTest;

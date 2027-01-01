@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0, 0)",
+    "derivativeExpected": 0,
+    "derivativeActual": 0,
+    "expected": 1
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(1, 1)",
+    "derivativeExpected": 1,
+    "derivativeActual": 1,
+    "expected": -1
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0, 0.5)",
+    "derivativeExpected": 0,
+    "derivativeActual": 0.5,
+    "expected": 2
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(1, 0.5)",
+    "derivativeExpected": 1,
+    "derivativeActual": 0.5,
+    "expected": -2
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0, 0.2)",
+    "derivativeExpected": 0,
+    "derivativeActual": 0.2,
+    "expected": 1.25
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(1, 0.8)",
+    "derivativeExpected": 1,
+    "derivativeActual": 0.8,
+    "expected": -1.25
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0, 0.8)",
+    "derivativeExpected": 0,
+    "derivativeActual": 0.8,
+    "expected": 5
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(1, 0.2)",
+    "derivativeExpected": 1,
+    "derivativeActual": 0.2,
+    "expected": -5
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0.5, 0.5)",
+    "derivativeExpected": 0.5,
+    "derivativeActual": 0.5,
+    "expected": 0
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0.25, 0.5)",
+    "derivativeExpected": 0.25,
+    "derivativeActual": 0.5,
+    "expected": 1
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0.75, 0.5)",
+    "derivativeExpected": 0.75,
+    "derivativeActual": 0.5,
+    "expected": -1
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0.2, 0.8)",
+    "derivativeExpected": 0.2,
+    "derivativeActual": 0.8,
+    "expected": 3.75
+  },
+  {
+    "name": "Value computation of BinaryCrossEntropy'(0.8, 0.2)",
+    "derivativeExpected": 0.8,
+    "derivativeActual": 0.2,
+    "expected": -3.75
+  }
+]

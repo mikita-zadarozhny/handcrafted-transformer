@@ -1,9 +1,37 @@
-package org.mikita.transformer.math.matrix;
+package org.mikita.math.matrix;
+
+import org.mikita.math.vector.Vector;
 
 import java.util.Arrays;
 import java.util.Objects;
 
 public class Matrix {
+
+    public static class BulkUpdate {
+
+        private double[][] tmpValues;
+
+        private BulkUpdate(Matrix matrix) {
+            tmpValues = deepCopy(matrix.values);
+        }
+
+        public BulkUpdate set(int row, int column, double value) {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            tmpValues[row][column] = value;
+            return this;
+        }
+
+        public Matrix apply() {
+            if (tmpValues == null) {
+                throw new IllegalStateException("Bulk update has already been applied.");
+            }
+            Matrix result = new Matrix(tmpValues);
+            tmpValues = null;
+            return result;
+        }
+    }
 
     private final int rows;
     private final int columns;
@@ -17,11 +45,19 @@ public class Matrix {
 
     public static Matrix of(double[][] values) {
         Objects.requireNonNull(values, "Matrix cannot be null.");
+
         if (values.length == 0) {
             throw new IllegalArgumentException("Matrix cannot be empty.");
         }
 
+        double[][] copy = deepCopy(values);
+
+        return new Matrix(copy);
+    }
+
+    private static double[][] deepCopy(double[][] values) {
         int columns = -1;
+
         double[][] copy = null;
 
         for (int r = 0; r < values.length; r++) {
@@ -44,7 +80,7 @@ public class Matrix {
             copy[r] = values[r].clone();
         }
 
-        return new Matrix(copy);
+        return copy;
     }
 
     public static Matrix zeros(int rows, int columns) {
@@ -65,6 +101,12 @@ public class Matrix {
 
     public double get(int row, int column) {
         return values[row][column];
+    }
+
+    public Matrix set(int i, int j, double value) {
+        Matrix result = Matrix.of(values);
+        result.values[i][j] = value;
+        return result;
     }
 
     public Matrix scale(double scalar) {
@@ -109,6 +151,31 @@ public class Matrix {
         }
     }
 
+    public Vector multiply(Vector other) {
+        validateMultiplication(other);
+
+        double[] result = new double[rows];
+
+        for(int r = 0; r < rows; r++) {
+            double sum = 0d;
+            for(int c = 0; c < columns; c++) {
+                sum += values[r][c] * other.get(c);
+            }
+            result[r] = sum;
+        }
+
+        return Vector.of(result);
+    }
+
+    private void validateMultiplication(Vector other) {
+        Objects.requireNonNull(other, "Cannot multiply the matrix by null.");
+
+        if(columns != other.getDimensions()) {
+            throw new IllegalArgumentException(("Matrix with [%d x %d] size cannot be multiplied " +
+                    "by a vector with %d dimensions.").formatted(rows, columns, other.getDimensions()));
+        }
+    }
+
     public Matrix add(Matrix other) {
         validateSameDimensions(other, "add", "to");
 
@@ -148,7 +215,6 @@ public class Matrix {
         }
     }
 
-
     public Matrix transpose() {
         Matrix result = Matrix.zeros(columns, rows);
 
@@ -161,6 +227,10 @@ public class Matrix {
         return result;
     }
 
+    public BulkUpdate bulkUpdate() {
+        return new BulkUpdate(this);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Matrix matrix)) return false;
@@ -171,5 +241,4 @@ public class Matrix {
     public int hashCode() {
         return Objects.hash(rows, columns, Arrays.deepHashCode(values));
     }
-
 }
