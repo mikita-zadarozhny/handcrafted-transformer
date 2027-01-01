@@ -167,8 +167,7 @@ public class NeuralNetwork {
     public void backwardPropagation(Vector expected) {
         validateBackwardPropagation(expected);
 
-        Vector dL_dZ = lossFunction.outputGradient(expected, z[outputLayerIndex], a[outputLayerIndex],
-                layerConfigurations[outputLayerIndex].getActivationFunction());
+        Vector dL_dZ = lossFunction.gradient(expected, z[outputLayerIndex], a[outputLayerIndex]);
         dB[outputLayerIndex] = dL_dZ;
 
         Matrix.BulkUpdate dWBulkUpdate = dW[outputLayerIndex].bulkUpdate();
@@ -197,7 +196,7 @@ public class NeuralNetwork {
                     dL_dA += dL_dZ.get(k) * w[l + 1].get(k, i);
                 }
 
-                double dA_dZ = layerConfigurations[l].getActivationFunction().derivative(z[l].get(i));
+                double dA_dZ = layerConfigurations[l].getActivationFunction().derivative(z[l], i);
                 dL_dZPrev[i] = dL_dA * dA_dZ;
 
                 // dL_dB[L-1][i] = ∑[over all k](dL_dA[L][k] * dA[L][k]_dZ[L][k] * dZ[L][k]_dA[L-1][i]) *
