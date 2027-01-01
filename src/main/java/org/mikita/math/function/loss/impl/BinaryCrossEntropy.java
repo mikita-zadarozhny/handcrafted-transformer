@@ -21,6 +21,11 @@ public class BinaryCrossEntropy implements LossFunction {
         return Vector.of(gradient);
     }
 
+    @Override
+    public boolean supports(ActivationFunction outputActivation) {
+        return outputActivation instanceof Sigmoid;
+    }
+
     public double compute(Vector expected, Vector actual) {
         int outputSize = actual.getDimensions();
         if (outputSize == 0 || expected.getDimensions() != outputSize) {

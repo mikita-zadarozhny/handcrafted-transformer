@@ -14,6 +14,10 @@ public interface LossFunction {
         return Vector.of(gradient);
     }
 
+    default boolean supports(ActivationFunction outputActivation) {
+        return true;
+    }
+
     double compute(Vector expected, Vector actual);
 
     double compute(double expected, double actual);

@@ -11,6 +11,7 @@ import org.mikita.math.vector.Vector;
 
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -95,5 +96,35 @@ class NeuralNetworkValidationTest {
 
         // then
         assertEquals("Loss Function is not set.", exception.getMessage());
+    }
+
+    @Test
+    void shouldThrow_whenLossAndActivationFunctionsAreNotCompatible() {
+        // given
+        NeuralNetwork.Builder builder = NeuralNetwork.builder()
+                .setInputLayer(10)
+                .addHiddenLayer(20, new ReLu())
+                .setOutputLayer(5, new ReLu())
+                .setLossFunction(new BinaryCrossEntropy());
+
+        // when
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                builder::build);
+
+        // then
+        assertEquals("The loss function does not support this output activation.", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotThrow_whenLossAndActivationFunctionsAreCompatible() {
+        // given
+        NeuralNetwork.Builder builder = NeuralNetwork.builder()
+                .setInputLayer(10)
+                .addHiddenLayer(20, new ReLu())
+                .setOutputLayer(5, new Sigmoid())
+                .setLossFunction(new BinaryCrossEntropy());
+
+        // when & then
+        assertDoesNotThrow(builder::build);
     }
 }

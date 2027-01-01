@@ -67,6 +67,9 @@ public class NeuralNetwork {
             if(lossFunction == null) {
                 throw new IllegalArgumentException("Loss Function is not set.");
             }
+            if (!lossFunction.supports(outputLayerConfiguration.getActivationFunction())) {
+                throw new IllegalArgumentException("The loss function does not support this output activation.");
+            }
             ArrayList<NeuralNetworkLayerConfiguration> layers = new ArrayList<>(hiddenLayerConfigurations);
             layers.addFirst(inputLayerConfiguration);
             layers.addLast(outputLayerConfiguration);
