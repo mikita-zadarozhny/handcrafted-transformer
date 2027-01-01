@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0, 0], [0, 0])",
+    "computeExpected": [0, 0],
+    "computeActual": [0, 0],
+    "expected": 0.0
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([1, 0], [1, 0])",
+    "computeExpected": [1, 0],
+    "computeActual": [1, 0],
+    "expected": 0.0
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0, 1, 0, 0], [0, 1, 0, 0])",
+    "computeExpected": [0, 1, 0, 0],
+    "computeActual": [0, 1, 0, 0],
+    "expected": 0.0
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0, 1], [0.5, 0.5])",
+    "computeExpected": [0, 1],
+    "computeActual": [0.5, 0.5],
+    "expected": 0.6931471805599453
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([1, 0, 0], [0.8, 0.15, 0.05])",
+    "computeExpected": [1, 0, 0],
+    "computeActual": [0.8, 0.15, 0.05],
+    "expected": 0.2231435513142097
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0, 0, 0, 1], [0.2, 0.5, 0.1, 0.2])",
+    "computeExpected": [0, 0, 0, 1],
+    "computeActual": [0.2, 0.5, 0.1, 0.2],
+    "expected": 1.6094379124341003
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0.25, 0.75], [0.5, 0.5])",
+    "computeExpected": [0.25, 0.75],
+    "computeActual": [0.5, 0.5],
+    "expected": 0.6931471805599453
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([0.2, 0.8], [0.8, 0.2])",
+    "computeExpected": [0.2, 0.8],
+    "computeActual": [0.8, 0.2],
+    "expected": 1.3321790402101223
+  },
+  {
+    "name": "Value computation of CategoricalCrossEntropy([1, 0], [0.0, 1.0])",
+    "computeExpected": [1, 0],
+    "computeActual": [0.0, 1.0],
+    "expected": 34.538776394910684
+  }
+]

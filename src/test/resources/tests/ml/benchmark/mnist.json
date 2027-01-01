@@ -1,0 +1,52 @@
+[
+  {
+    "name": "layers=784-256-128-10 output-activation=Sigmoid loss-function=BCE lr=0.02 decay=0.90 epochs=15 seed=42",
+    "learningRate": 0.15,
+    "decay": 0.9,
+    "epochs": 15,
+    "seed": 42,
+    "lossFunction": "BinaryCrossEntropy",
+    "inputLayer": {
+      "nodes": 784
+    },
+    "hiddenLayers": [
+      {
+        "nodes": 256,
+        "activation": "ReLU"
+      },
+      {
+        "nodes": 128,
+        "activation": "ReLU"
+      }
+    ],
+    "outputLayer": {
+      "nodes": 10,
+      "activation": "Sigmoid"
+    }
+  },
+  {
+    "name": "layers=784-256-128-10 output-activation=SoftMax loss-function=CCE lr=0.02 decay=0.90 epochs=15 seed=42",
+    "learningRate": 0.015,
+    "decay": 0.9,
+    "epochs": 15,
+    "seed": 42,
+    "lossFunction": "CategoricalCrossEntropy",
+    "inputLayer": {
+      "nodes": 784
+    },
+    "hiddenLayers": [
+      {
+        "nodes": 256,
+        "activation": "ReLU"
+      },
+      {
+        "nodes": 128,
+        "activation": "ReLU"
+      }
+    ],
+    "outputLayer": {
+      "nodes": 10,
+      "activation": "SoftMax"
+    }
+  }
+]
